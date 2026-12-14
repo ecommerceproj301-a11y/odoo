@@ -53,9 +53,9 @@ docker compose logs -f odoo                               # follow the logs
 docker compose down                                       # stop, keep the data
 docker compose down -v                                    # stop and delete all data
 docker compose restart odoo                               # apply config/odoo.conf changes
-docker compose run --rm odoo module upgrade -d ecom fathy # upgrade a module
-docker compose run --rm odoo shell -d ecom                # Odoo Python shell
-docker compose exec db psql -U odoo -d ecom               # SQL prompt
+docker compose run --rm odoo module upgrade -d rescuecart rescue_cart_shop # upgrade a module
+docker compose run --rm odoo shell -d rescuecart          # Odoo Python shell
+docker compose exec db psql -U odoo -d rescuecart         # SQL prompt
 ```
 
 Your own modules go in `custom_addons/`. The folder is mounted into the running
@@ -64,9 +64,9 @@ XML data need a module upgrade (see above).
 
 ## RescueCart
 
-`custom_addons/rescue_cart_shop` is the Phase 2 shop (catalogue, discounts,
-payment, pickup, delivery, loyalty, homepage). The lab modules `fathy`,
-`app_one` and `real_estate` stay in the repo but are not installed.
+The project modules live in `custom_addons/`: `rescue_cart_shop`,
+`rescue_cart_partners`, `rescue_cart_logic`, and `rescue_cart_dashboard`.
+See `README.md` for what each one covers and how the shop behaves.
 
 ```bash
 docker compose exec odoo /opt/odoo/odoo-bin -d rescuecart -u rescue_cart_shop --stop-after-init --no-http
