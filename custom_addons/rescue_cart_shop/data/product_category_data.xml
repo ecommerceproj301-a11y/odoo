@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Internal (accounting/inventory) categories -->
+    <record id="product_category_surplus_food" model="product.category">
+        <field name="name">Surplus Food</field>
+    </record>
+    <record id="product_category_drinks" model="product.category">
+        <field name="name">Drinks</field>
+    </record>
+
+    <!-- Shop categories, following the Phase 1 business model -->
+    <record id="public_category_last_chance" model="product.public.category">
+        <field name="name">Last Chance Deals</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="public_category_bakery" model="product.public.category">
+        <field name="name">Croissants &amp; Bakery</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="public_category_muffins_donuts" model="product.public.category">
+        <field name="name">Muffins &amp; Donuts</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="public_category_cookies_cakes" model="product.public.category">
+        <field name="name">Cookies &amp; Cakes</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="public_category_sandwiches" model="product.public.category">
+        <field name="name">Sandwiches &amp; Meals</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="public_category_drinks" model="product.public.category">
+        <field name="name">Drinks</field>
+        <field name="sequence">6</field>
+    </record>
+</odoo>

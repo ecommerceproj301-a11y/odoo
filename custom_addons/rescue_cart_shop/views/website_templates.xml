@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="homepage" inherit_id="website.homepage" name="RescueCart Homepage">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="o_rescue_home">
+                <t t-set="last_chance_category" t-value="env.ref('rescue_cart_shop.public_category_last_chance')"/>
+
+                <section class="o_rescue_hero py-5">
+                    <div class="container py-lg-5">
+                        <div class="row align-items-center">
+                            <div class="col-lg-7">
+                                <span class="o_rescue_eyebrow text-uppercase fw-bold">Save Food. Save Money.</span>
+                                <h1 class="display-4 fw-bold my-3">Rescue good food before it goes to waste</h1>
+                                <p class="lead mb-4">
+                                    RescueCart connects you with local bakeries and cafés selling quality
+                                    surplus food at 30–40% off. Order online, then collect or get it delivered.
+                                </p>
+                                <a href="/shop" class="btn btn-primary btn-lg me-2">Shop all deals</a>
+                                <a t-attf-href="/shop/category/{{ last_chance_category.id }}" class="btn btn-outline-primary btn-lg">Last Chance Deals</a>
+                            </div>
+                            <div class="col-lg-5 mt-4 mt-lg-0">
+                                <div class="o_rescue_impact p-4">
+                                    <h2 class="h5 fw-bold mb-3">Today at Fresh Bites</h2>
+                                    <ul class="list-unstyled mb-0">
+                                        <li class="mb-2"><i class="fa fa-clock-o me-2"/>Pickup until 10 PM</li>
+                                        <li class="mb-2"><i class="fa fa-tag me-2"/>Up to 40% off regular prices</li>
+                                        <li><i class="fa fa-leaf me-2"/>Every order keeps food out of the bin</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="o_rescue_steps py-5">
+                    <div class="container">
+                        <h2 class="text-center fw-bold mb-5">How RescueCart works</h2>
+                        <div class="row text-center g-4">
+                            <div class="col-md-3">
+                                <div class="o_rescue_step_number mx-auto mb-3">1</div>
+                                <h3 class="h6 fw-bold">Browse</h3>
+                                <p class="text-muted">See today's surplus from local businesses.</p>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="o_rescue_step_number mx-auto mb-3">2</div>
+                                <h3 class="h6 fw-bold">Add to cart</h3>
+                                <p class="text-muted">Pick your favourites or save them to your wishlist.</p>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="o_rescue_step_number mx-auto mb-3">3</div>
+                                <h3 class="h6 fw-bold">Checkout</h3>
+                                <p class="text-muted">Pay by card online, or pay when you collect.</p>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="o_rescue_step_number mx-auto mb-3">4</div>
+                                <h3 class="h6 fw-bold">Collect</h3>
+                                <p class="text-muted">Pick up at the counter or get it delivered.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="o_rescue_categories py-5">
+                    <div class="container">
+                        <h2 class="text-center fw-bold mb-4">Shop by category</h2>
+                        <div class="d-flex flex-wrap justify-content-center gap-3">
+                            <t t-foreach="env['product.public.category'].search([('parent_id', '=', False)])" t-as="category">
+                                <a t-attf-href="/shop/category/{{ category.id }}"
+                                   class="o_rescue_category_pill btn btn-outline-secondary"
+                                   t-out="category.name"/>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="o_rescue_deals py-5">
+                    <div class="container">
+                        <div class="d-flex justify-content-between align-items-end mb-4">
+                            <h2 class="fw-bold mb-0">Last Chance Deals</h2>
+                            <a t-attf-href="/shop/category/{{ last_chance_category.id }}">See all</a>
+                        </div>
+                        <div class="row g-4">
+                            <t t-foreach="env['product.template'].search([('public_categ_ids', 'in', last_chance_category.ids), ('is_published', '=', True)], limit=4)" t-as="product">
+                                <div class="col-sm-6 col-lg-3">
+                                    <a t-att-href="product.website_url" class="o_rescue_deal_card card h-100 text-decoration-none">
+                                        <img t-attf-src="/web/image/product.template/{{ product.id }}/image_512"
+                                             class="card-img-top" t-att-alt="product.name" loading="lazy"/>
+                                        <div class="card-body">
+                                            <h3 class="h6 card-title" t-out="product.name"/>
+                                            <p class="mb-0">
+                                                <span class="fw-bold" t-out="product.list_price"
+                                                      t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                                <del t-if="product.compare_list_price > product.list_price" class="text-muted ms-2"
+                                                     t-out="product.compare_list_price"
+                                                     t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="oe_structure"/>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="header_contact_rescue" inherit_id="website.header_text_element" name="RescueCart Header Contact">
+        <xpath expr="//t[@t-elif=&quot;_txt_elt_content == 'phone_mail'&quot;]/div" position="replace">
+            <div t-attf-class="s_text_block #{_div_class}" data-name="Text">
+                <a href="tel:+20223580000" class="nav-link o_nav-link_secondary">
+                    <small><span class="o_force_ltr">+20 2 2358 0000</span></small>
+                </a>
+                <a href="mailto:hello@rescuecart.eg" class="nav-link o_nav-link_secondary">
+                    <small>hello@rescuecart.eg</small>
+                </a>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="footer_rescue" inherit_id="website.footer_custom" name="RescueCart Footer">
+        <xpath expr="//div[@id='footer']/section" position="replace">
+            <section class="s_text_block pt40 pb16" data-snippet="s_text_block" data-name="Container">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-3 pt24 pb24">
+                            <h5>RescueCart</h5>
+                            <ul class="list-unstyled">
+                                <t t-set="last_chance_category" t-value="env.ref('rescue_cart_shop.public_category_last_chance')"/>
+                                <li><a href="/">Home</a></li>
+                                <li><a href="/shop">Shop</a></li>
+                                <li><a t-attf-href="/shop/category/{{ last_chance_category.id }}">Last Chance Deals</a></li>
+                                <li><a href="/partner-with-us">Partner with us</a></li>
+                                <li><a href="/contactus">Contact us</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-5 pt24 pb24">
+                            <h5>About Fresh Bites</h5>
+                            <p>
+                                Fresh Bites in Maadi is RescueCart's pilot bakery. What is still good at the end of
+                                the day is sold here at 30–40% off, for pickup or delivery in Cairo.
+                            </p>
+                        </div>
+                        <div class="col-lg-4 pt24 pb24">
+                            <h5>Visit or call</h5>
+                            <ul class="list-unstyled">
+                                <li>15 Road 9, Maadi, Cairo</li>
+                                <li><a href="mailto:hello@rescuecart.eg">hello@rescuecart.eg</a></li>
+                                <li><a href="tel:+20223580000"><span class="o_force_ltr">+20 2 2358 0000</span></a></li>
+                                <li>Open until 10 PM</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </xpath>
+    </template>
+
+    <template id="brand_promotion_rescue" inherit_id="website.brand_promotion" name="RescueCart Footer Line" priority="99">
+        <xpath expr="//t[@t-call='web.brand_promotion_message']" position="replace">
+            <span>Save food. Save money.</span>
+        </xpath>
+    </template>
+</odoo>

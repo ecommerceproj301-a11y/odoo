@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Website app > RescueCart -->
+    <menuitem id="menu_rescue_cart_root"
+              name="RescueCart"
+              parent="website.menu_website_configuration"
+              groups="base.group_user"
+              sequence="15">
+        <menuitem id="menu_rescue_offers"
+                  name="Surplus Offers"
+                  action="rescue_offer_action"
+                  sequence="10"/>
+        <menuitem id="menu_rescue_businesses"
+                  name="Partner Businesses"
+                  action="rescue_business_action"
+                  sequence="20"/>
+    </menuitem>
+</odoo>

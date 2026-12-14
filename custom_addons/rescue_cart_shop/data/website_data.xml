@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="base.default_website" model="website">
+        <field name="name">RescueCart</field>
+        <!-- A cart left for 1 hour counts as abandoned (used by the cart-recovery dashboard) -->
+        <field name="cart_abandoned_delay">1.0</field>
+    </record>
+
+    <!-- noupdate records ignore later <record> writes, so branding is applied in Python -->
+    <function model="website" name="_rescue_cart_apply_branding"/>
+    <function model="product.product" name="_rescue_cart_load_images"/>
+
+    <!-- Shop page: category sidebar and price filter -->
+    <record id="website_sale.products_categories" model="ir.ui.view">
+        <field name="active" eval="True"/>
+    </record>
+    <record id="website_sale.filter_products_price" model="ir.ui.view">
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Product page: ratings & reviews, "Buy now" -->
+    <record id="website_sale.product_comment" model="ir.ui.view">
+        <field name="active" eval="True"/>
+    </record>
+    <record id="website_sale.product_buy_now" model="ir.ui.view">
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Favourites: keep the wishlist icon in the header even when the list is empty -->
+    <record id="website_sale.header_hide_empty_wishlist_link" model="ir.ui.view">
+        <field name="active" eval="False"/>
+    </record>
+</odoo>

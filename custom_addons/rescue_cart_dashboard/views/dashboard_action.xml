@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rescue_dashboard_action" model="ir.actions.client">
+        <field name="name">RescueCart Dashboard</field>
+        <field name="tag">rescue_cart_dashboard.dashboard</field>
+    </record>
+
+    <menuitem id="menu_rescue_dashboard"
+              name="Dashboard"
+              parent="rescue_cart_partners.menu_rescue_cart_root"
+              action="rescue_dashboard_action"
+              sequence="1"/>
+</odoo>

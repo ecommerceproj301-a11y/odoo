@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo's generic method is replaced by the two RescueCart options below.
+         A function call, because the record is noupdate and a <record> override is skipped on upgrade. -->
+    <function model="delivery.carrier" name="write">
+        <value eval="[ref('delivery.free_delivery_carrier')]"/>
+        <value eval="{'is_published': False}"/>
+    </function>
+
+    <!-- Click & collect at the Fresh Bites counter (main option, as in Phase 1) -->
+    <record id="website_sale_collect.carrier_pick_up_in_store" model="delivery.carrier">
+        <field name="name">Pick up at Fresh Bites</field>
+        <field name="sequence">1</field>
+        <field name="warehouse_ids" eval="[Command.set([ref('stock.warehouse0')])]"/>
+        <field name="website_description">Collect your order at the counter during opening hours. Free.</field>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <!-- Local delivery: flat fee, free above EGP 300 -->
+    <record id="product_local_delivery" model="product.product">
+        <field name="name">Local Delivery</field>
+        <field name="type">service</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="list_price">0.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="invoice_policy">order</field>
+    </record>
+
+    <record id="carrier_local_delivery" model="delivery.carrier">
+        <field name="name">Local Delivery (Cairo)</field>
+        <field name="sequence">2</field>
+        <field name="delivery_type">fixed</field>
+        <field name="fixed_price">30.0</field>
+        <field name="free_over" eval="True"/>
+        <field name="amount">300.0</field>
+        <field name="product_id" ref="product_local_delivery"/>
+        <field name="country_ids" eval="[Command.set([ref('base.eg')])]"/>
+        <field name="website_description">Delivered within 2 hours by a RescueCart courier. Free for orders above EGP 300.</field>
+        <field name="is_published" eval="True"/>
+    </record>
+</odoo>

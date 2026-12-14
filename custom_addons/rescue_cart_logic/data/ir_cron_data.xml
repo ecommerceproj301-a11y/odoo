@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_update_live_offers" model="ir.cron">
+        <field name="name">RescueCart: smart discounts, expiry and sold-out offers</field>
+        <field name="model_id" ref="rescue_cart_partners.model_rescue_offer"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_update_live_offers()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>

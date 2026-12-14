@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Descriptive attributes: shown on the product and comparison pages, never create variants -->
+    <record id="attribute_diet" model="product.attribute">
+        <field name="name">Diet</field>
+        <field name="create_variant">no_variant</field>
+        <field name="display_type">pills</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="attribute_diet_vegetarian" model="product.attribute.value">
+        <field name="name">Vegetarian</field>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="attribute_diet_vegan" model="product.attribute.value">
+        <field name="name">Vegan</field>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="attribute_diet_meat" model="product.attribute.value">
+        <field name="name">Contains Meat</field>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="attribute_portion" model="product.attribute">
+        <field name="name">Portion</field>
+        <field name="create_variant">no_variant</field>
+        <field name="display_type">pills</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="attribute_portion_single" model="product.attribute.value">
+        <field name="name">Single</field>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="attribute_portion_box_4" model="product.attribute.value">
+        <field name="name">Box of 4</field>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="attribute_portion_box_6" model="product.attribute.value">
+        <field name="name">Box of 6</field>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="sequence">3</field>
+    </record>
+    <record id="attribute_portion_box_12" model="product.attribute.value">
+        <field name="name">Box of 12</field>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="attribute_best_before" model="product.attribute">
+        <field name="name">Best Before</field>
+        <field name="create_variant">no_variant</field>
+        <field name="display_type">pills</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="attribute_best_before_today" model="product.attribute.value">
+        <field name="name">Today</field>
+        <field name="attribute_id" ref="attribute_best_before"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="attribute_best_before_tomorrow" model="product.attribute.value">
+        <field name="name">Tomorrow</field>
+        <field name="attribute_id" ref="attribute_best_before"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="attribute_best_before_3_days" model="product.attribute.value">
+        <field name="name">Within 3 days</field>
+        <field name="attribute_id" ref="attribute_best_before"/>
+        <field name="sequence">3</field>
+    </record>
+</odoo>

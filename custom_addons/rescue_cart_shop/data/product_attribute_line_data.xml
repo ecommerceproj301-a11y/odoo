@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Diet / Portion / Best Before per product: feeds the product page specs and the comparison page -->
+
+    <!-- Drinks -->
+    <record id="line_coffee_diet" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_coffee')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_diet_vegan')])]"/>
+    </record>
+    <record id="line_coffee_portion" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_coffee')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_portion_single')])]"/>
+    </record>
+
+    <record id="line_orange_juice_diet" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_orange_juice')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_diet_vegan')])]"/>
+    </record>
+    <record id="line_orange_juice_portion" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_orange_juice')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_portion_single')])]"/>
+    </record>
+
+    <record id="line_fresh_juice_diet" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_fresh_juice')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_diet_vegan')])]"/>
+    </record>
+    <record id="line_fresh_juice_portion" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_fresh_juice')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_portion_single')])]"/>
+    </record>
+
+    <!-- Croissants & Bakery -->
+    <record id="line_croissant_box_diet" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_croissant_box')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_diet_vegetarian')])]"/>
+    </record>
+    <record id="line_croissant_box_portion" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_croissant_box')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_portion_box_6')])]"/>
+    </record>
+    <record id="line_croissant_box_best_before" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_croissant_box')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_best_before"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_best_before_today')])]"/>
+    </record>
+
+    <record id="line_cinnamon_rolls_box_diet" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_cinnamon_rolls_box')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_diet_vegetarian')])]"/>
+    </record>
+    <record id="line_cinnamon_rolls_box_portion" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_cinnamon_rolls_box')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_portion_box_4')])]"/>
+    </record>
+    <record id="line_cinnamon_rolls_box_best_before" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_cinnamon_rolls_box')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_best_before"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_best_before_tomorrow')])]"/>
+    </record>
+
+    <record id="line_sourdough_loaf_diet" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_sourdough_loaf')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_diet_vegan')])]"/>
+    </record>
+    <record id="line_sourdough_loaf_portion" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_sourdough_loaf')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_portion_single')])]"/>
+    </record>
+    <record id="line_sourdough_loaf_best_before" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_sourdough_loaf')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_best_before"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_best_before_3_days')])]"/>
+    </record>
+
+    <!-- Muffins & Donuts -->
+    <record id="line_chocolate_muffin_diet" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_chocolate_muffin')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_diet_vegetarian')])]"/>
+    </record>
+    <record id="line_chocolate_muffin_portion" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_chocolate_muffin')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_portion_single')])]"/>
+    </record>
+    <record id="line_chocolate_muffin_best_before" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_chocolate_muffin')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_best_before"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_best_before_tomorrow')])]"/>
+    </record>
+
+    <record id="line_donut_box_diet" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_donut_box')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_diet_vegetarian')])]"/>
+    </record>
+    <record id="line_donut_box_portion" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_donut_box')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_portion_box_6')])]"/>
+    </record>
+    <record id="line_donut_box_best_before" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_donut_box')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_best_before"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_best_before_today')])]"/>
+    </record>
+
+    <!-- Cookies & Cakes -->
+    <record id="line_cookies_box_diet" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_cookies_box')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_diet_vegetarian')])]"/>
+    </record>
+    <record id="line_cookies_box_portion" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_cookies_box')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_portion_box_12')])]"/>
+    </record>
+    <record id="line_cookies_box_best_before" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_cookies_box')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_best_before"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_best_before_3_days')])]"/>
+    </record>
+
+    <record id="line_chocolate_cake_slice_diet" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_chocolate_cake_slice')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_diet_vegetarian')])]"/>
+    </record>
+    <record id="line_chocolate_cake_slice_portion" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_chocolate_cake_slice')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_portion_single')])]"/>
+    </record>
+    <record id="line_chocolate_cake_slice_best_before" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_chocolate_cake_slice')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_best_before"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_best_before_tomorrow')])]"/>
+    </record>
+
+    <!-- Sandwiches & Meals -->
+    <record id="line_cheese_sandwich_diet" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_cheese_sandwich')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_diet_vegetarian')])]"/>
+    </record>
+    <record id="line_cheese_sandwich_portion" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_cheese_sandwich')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_portion_single')])]"/>
+    </record>
+    <record id="line_cheese_sandwich_best_before" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_cheese_sandwich')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_best_before"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_best_before_today')])]"/>
+    </record>
+
+    <record id="line_chicken_wrap_diet" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_chicken_wrap')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_diet"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_diet_meat')])]"/>
+    </record>
+    <record id="line_chicken_wrap_portion" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_chicken_wrap')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_portion"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_portion_single')])]"/>
+    </record>
+    <record id="line_chicken_wrap_best_before" model="product.template.attribute.line">
+        <field name="product_tmpl_id" model="product.product" eval="obj(ref('product_chicken_wrap')).product_tmpl_id.id"/>
+        <field name="attribute_id" ref="attribute_best_before"/>
+        <field name="value_ids" eval="[Command.set([ref('attribute_best_before_today')])]"/>
+    </record>
+</odoo>

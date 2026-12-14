@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rescue_offer_view_form_smart_discount" model="ir.ui.view">
+        <field name="name">rescue.offer.form.smart.discount</field>
+        <field name="model">rescue.offer</field>
+        <field name="inherit_id" ref="rescue_cart_partners.rescue_offer_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='discounted_price']" position="after">
+                <field name="auto_discount" readonly="state in ('sold_out', 'expired', 'cancelled')"/>
+                <field name="max_discount_percent" invisible="not auto_discount"
+                       readonly="state in ('sold_out', 'expired', 'cancelled')"/>
+            </xpath>
+            <xpath expr="//field[@name='published_date']" position="after">
+                <field name="hours_left" widget="float_time" invisible="state != 'published'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="rescue_offer_view_search_smart_discount" model="ir.ui.view">
+        <field name="name">rescue.offer.search.smart.discount</field>
+        <field name="model">rescue.offer</field>
+        <field name="inherit_id" ref="rescue_cart_partners.rescue_offer_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='filter_high_discount']" position="after">
+                <filter string="Smart Discount" name="filter_auto_discount" domain="[('auto_discount', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

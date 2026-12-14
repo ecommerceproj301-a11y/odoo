@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Online card payment, processed by the Demo provider (test mode, no real money) -->
+    <record id="payment.payment_provider_demo" model="payment.provider">
+        <field name="name">Card Payment (test mode)</field>
+        <field name="sequence">1</field>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <!-- Pay in cash or card when collecting the order at Fresh Bites -->
+    <record id="website_sale_collect.payment_provider_on_site" model="payment.provider">
+        <field name="name">Pay at Pickup</field>
+        <field name="sequence">2</field>
+        <field name="is_published" eval="True"/>
+        <field name="pending_msg" type="html">
+            <p>Your rescued food is reserved. Pay at the Fresh Bites counter when you collect it.</p>
+        </field>
+    </record>
+</odoo>

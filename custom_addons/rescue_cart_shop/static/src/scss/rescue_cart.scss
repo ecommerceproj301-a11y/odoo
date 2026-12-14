@@ -1,0 +1,213 @@
+// RescueCart storefront. Warm neutrals, written for this shop (not a prebuilt theme).
+
+$o-rescue-color-ink: #3c2a21;
+$o-rescue-color-ink-soft: #6b5346;
+$o-rescue-color-cream: #fbf6ef;
+$o-rescue-color-sand: #f3e4d4;
+$o-rescue-color-clay: #c45c26;
+$o-rescue-color-clay-dark: #9a4318;
+$o-rescue-color-leaf: #5d7a52;
+$o-rescue-color-leaf-dark: #3f5a36;
+$o-rescue-font-display: Georgia, "Palatino Linotype", Palatino, serif;
+$o-rescue-shadow-card: 0 8px 24px rgba(60, 42, 33, 0.08);
+
+#wrapwrap {
+    color: $o-rescue-color-ink;
+    background: $o-rescue-color-cream;
+
+    h1, h2, .display-4 {
+        font-family: $o-rescue-font-display;
+    }
+
+    header {
+        background: $o-rescue-color-cream;
+        border-bottom: 1px solid $o-rescue-color-sand;
+
+        .navbar-brand img {
+            height: 46px;
+            width: auto;
+        }
+
+        .nav-link {
+            color: $o-rescue-color-ink;
+            font-weight: 600;
+
+            &:hover, &:focus {
+                color: $o-rescue-color-clay;
+            }
+        }
+    }
+
+    .btn-primary {
+        background-color: $o-rescue-color-clay;
+        border-color: $o-rescue-color-clay;
+        color: #fff;
+        border-radius: 999px;
+        font-weight: 600;
+
+        &:hover, &:focus, &:active {
+            background-color: $o-rescue-color-clay-dark;
+            border-color: $o-rescue-color-clay-dark;
+            color: #fff;
+        }
+    }
+
+    .btn-outline-primary {
+        background-color: transparent;
+        border-color: $o-rescue-color-clay;
+        color: $o-rescue-color-clay;
+        border-radius: 999px;
+        font-weight: 600;
+
+        &:hover, &:focus, &:active {
+            background-color: $o-rescue-color-clay;
+            border-color: $o-rescue-color-clay;
+            color: #fff;
+        }
+    }
+
+    a {
+        color: $o-rescue-color-leaf-dark;
+
+        &:hover {
+            color: $o-rescue-color-clay;
+        }
+    }
+
+    .oe_product_cart {
+        border: 1px solid $o-rescue-color-sand;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: $o-rescue-shadow-card;
+        overflow: hidden;
+
+        &:hover {
+            border-color: $o-rescue-color-clay;
+        }
+    }
+
+    .oe_compare_list_price,
+    .o_rescue_deal_card del {
+        color: $o-rescue-color-ink-soft;
+    }
+
+    .my_cart_quantity,
+    .my_wish_quantity {
+        background-color: $o-rescue-color-clay !important;
+    }
+
+    .o_rescue_offer_banner {
+        border-left: 4px solid $o-rescue-color-clay;
+        border-radius: 12px;
+        background: $o-rescue-color-sand;
+        color: $o-rescue-color-ink;
+    }
+
+    .o_rescue_savings td {
+        color: $o-rescue-color-leaf-dark;
+    }
+
+    .o_wsale_ribbon {
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .o_footer {
+        background: $o-rescue-color-ink;
+        color: $o-rescue-color-sand;
+
+        a {
+            color: $o-rescue-color-cream;
+        }
+
+        .o_footer_copyright {
+            background: #2e2019;
+            color: $o-rescue-color-sand;
+        }
+    }
+
+    // Homepage
+    .o_rescue_hero {
+        background:
+            radial-gradient(circle at 85% 20%, rgba(196, 92, 38, 0.16), transparent 32%),
+            linear-gradient(160deg, $o-rescue-color-cream 0%, $o-rescue-color-sand 100%);
+    }
+
+    .o_rescue_eyebrow {
+        color: $o-rescue-color-clay;
+        letter-spacing: 0.14em;
+    }
+
+    .o_rescue_impact {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: $o-rescue-shadow-card;
+
+        .fa {
+            color: $o-rescue-color-leaf;
+        }
+    }
+
+    .o_rescue_step_number {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: $o-rescue-color-leaf;
+        color: #fff;
+        font-family: $o-rescue-font-display;
+        font-size: 1.25rem;
+        line-height: 48px;
+        text-align: center;
+    }
+
+    .o_rescue_categories {
+        background: #fff;
+    }
+
+    .o_rescue_category_pill {
+        border-radius: 999px;
+        border-color: $o-rescue-color-sand;
+        color: $o-rescue-color-ink;
+
+        &:hover {
+            background: $o-rescue-color-clay;
+            border-color: $o-rescue-color-clay;
+            color: #fff;
+        }
+    }
+
+    .o_rescue_deal_card {
+        border: 0;
+        border-radius: 16px;
+        color: $o-rescue-color-ink;
+        box-shadow: $o-rescue-shadow-card;
+        overflow: hidden;
+
+        img {
+            height: 180px;
+            object-fit: cover;
+            background: $o-rescue-color-sand;
+        }
+    }
+
+    // Partner application page
+    .o_rescue_partner_page {
+        background: $o-rescue-color-cream;
+
+        legend {
+            color: $o-rescue-color-clay-dark;
+        }
+
+        .o_rescue_partner_form {
+            padding: 1.5rem;
+            border-radius: 20px;
+            background: #fff;
+            box-shadow: $o-rescue-shadow-card;
+        }
+    }
+
+    .o_rescue_partners {
+        background: #fff;
+    }
+}

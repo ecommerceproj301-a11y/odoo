@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_rescue_business_user,rescue.business: user,rescue.business,base.group_user,cru,
+access_rescue_business_manager,rescue.business: website admin,rescue.business,website.group_website_designer,crud,
+access_rescue_offer_user,rescue.offer: user,rescue.offer,base.group_user,cru,
+access_rescue_offer_manager,rescue.offer: website admin,rescue.offer,website.group_website_designer,crud,

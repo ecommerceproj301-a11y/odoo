@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="rescue_cart_dashboard.Dashboard">
+        <div class="o_action o_rescue_dashboard">
+            <div class="o_rescue_dash_head">
+                <div>
+                    <h1>RescueCart</h1>
+                    <p>What the shop sold, and the carts that still need a follow-up.</p>
+                </div>
+                <button class="btn btn-primary" t-on-click="this.recover" t-att-disabled="!this.state.data or !this.state.data.waiting_count">
+                    Send recovery emails
+                    <t t-if="this.state.data and this.state.data.waiting_count">
+                        (<t t-out="this.state.data.waiting_count"/>)
+                    </t>
+                </button>
+            </div>
+
+            <div class="o_rescue_dash_cards" t-if="this.state.data">
+                <div class="o_rescue_dash_card">
+                    <span>Confirmed orders</span>
+                    <strong t-out="this.state.data.order_count"/>
+                </div>
+                <div class="o_rescue_dash_card">
+                    <span>Revenue</span>
+                    <strong t-out="this.state.data.revenue"/>
+                </div>
+                <div class="o_rescue_dash_card">
+                    <span>Saved vs regular prices</span>
+                    <strong t-out="this.state.data.savings"/>
+                </div>
+                <div class="o_rescue_dash_card">
+                    <span>Abandoned carts</span>
+                    <strong t-out="this.state.data.abandoned_count"/>
+                    <small t-out="this.state.data.abandoned_amount"/>
+                </div>
+            </div>
+
+            <div class="o_rescue_dash_grid" t-if="this.state.data">
+                <section>
+                    <h2>Top-selling products</h2>
+                    <p t-if="!this.state.data.top_products.length" class="text-muted">No confirmed shop orders yet.</p>
+                    <button t-foreach="this.state.data.top_products" t-as="product" t-key="product.id"
+                            class="o_rescue_dash_row" t-on-click="() => this.openProduct(product.id)">
+                        <span class="o_rescue_dash_rank" t-out="product_index + 1"/>
+                        <span class="o_rescue_dash_name">
+                            <span t-out="product.name"/>
+                            <span class="o_rescue_dash_bar"><span t-attf-style="width: {{ product.share }}%"/></span>
+                        </span>
+                        <span class="o_rescue_dash_qty" t-out="product.qty"/>
+                        <span class="o_rescue_dash_money" t-out="product.revenue"/>
+                    </button>
+                </section>
+                <section>
+                    <h2>Abandoned carts</h2>
+                    <p t-if="!this.state.data.abandoned_carts.length" class="text-muted">No carts have been left behind.</p>
+                    <button t-foreach="this.state.data.abandoned_carts" t-as="cart" t-key="cart.id"
+                            class="o_rescue_dash_row" t-on-click="() => this.openOrder(cart.id)">
+                        <span class="o_rescue_dash_name">
+                            <span t-out="cart.partner"/>
+                            <small t-out="cart.since"/>
+                        </span>
+                        <span t-if="cart.email_sent" class="o_rescue_dash_sent">Email sent</span>
+                        <span t-else="" class="o_rescue_dash_wait">Needs email</span>
+                        <span class="o_rescue_dash_money" t-out="cart.amount"/>
+                    </button>
+                </section>
+            </div>
+        </div>
+    </t>
+</templates>

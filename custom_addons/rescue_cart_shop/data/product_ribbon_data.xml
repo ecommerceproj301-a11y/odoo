@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo's automatic "Sale" ribbon becomes the RescueCart "Last Chance" ribbon:
+         every product sold below its regular price gets it -->
+    <record id="website_sale.sale_ribbon" model="product.ribbon">
+        <field name="name">Last Chance</field>
+        <field name="bg_color">#C2410C</field>
+        <field name="text_color">#FFFFFF</field>
+        <field name="position">left</field>
+        <field name="style">ribbon</field>
+        <field name="assign">sale</field>
+    </record>
+</odoo>

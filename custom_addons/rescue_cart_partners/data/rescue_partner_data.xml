@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Starting records for the demo; edit them freely, upgrades keep your changes -->
+    <record id="business_fresh_bites" model="rescue.business">
+        <field name="name">Fresh Bites</field>
+        <field name="business_type">bakery</field>
+        <field name="description">Pilot bakery: croissants, muffins, donuts, cookies, cakes and sandwiches.</field>
+        <field name="contact_name">Mariam Mohamed</field>
+        <field name="phone">+20 2 2358 0000</field>
+        <field name="email">bakery@freshbites.eg</field>
+        <field name="street">15 Road 9</field>
+        <field name="city">Maadi, Cairo</field>
+        <field name="opening_hour">8.0</field>
+        <field name="closing_hour">22.0</field>
+        <field name="offers_pickup" eval="True"/>
+        <field name="offers_delivery" eval="True"/>
+        <field name="state">approved</field>
+        <field name="approval_date" eval="DateTime.now().strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+
+    <record id="business_sunrise_cafe" model="rescue.business">
+        <field name="name">Sunrise Café</field>
+        <field name="business_type">cafe</field>
+        <field name="description">Sandwiches, wraps and fresh juices for the Zamalek lunch crowd.</field>
+        <field name="contact_name">Omar Harby</field>
+        <field name="phone">+20 10 1234 5678</field>
+        <field name="email">hello@sunrisecafe.eg</field>
+        <field name="street">26th of July Street</field>
+        <field name="city">Zamalek, Cairo</field>
+        <field name="opening_hour">7.0</field>
+        <field name="closing_hour">21.0</field>
+        <field name="offers_pickup" eval="True"/>
+        <field name="state">approved</field>
+        <field name="approval_date" eval="DateTime.now().strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+
+    <record id="business_green_basket" model="rescue.business">
+        <field name="name">Green Basket Grocery</field>
+        <field name="business_type">grocery</field>
+        <field name="description">Fruit, vegetables and dairy close to their best-before date.</field>
+        <field name="contact_name">Jana Adel</field>
+        <field name="phone">+20 11 2345 6789</field>
+        <field name="email">orders@greenbasket.eg</field>
+        <field name="city">Heliopolis, Cairo</field>
+        <field name="opening_hour">9.0</field>
+        <field name="closing_hour">23.0</field>
+        <field name="offers_delivery" eval="True"/>
+    </record>
+
+    <record id="offer_sourdough_loaf" model="rescue.offer">
+        <field name="business_id" ref="business_fresh_bites"/>
+        <field name="product_id" ref="rescue_cart_shop.product_sourdough_loaf"/>
+        <field name="quantity">5</field>
+        <field name="discount_percent">30</field>
+        <field name="expiry_datetime" eval="(DateTime.now() + timedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="offer_chocolate_cake_slice" model="rescue.offer">
+        <field name="business_id" ref="business_fresh_bites"/>
+        <field name="product_id" ref="rescue_cart_shop.product_chocolate_cake_slice"/>
+        <field name="quantity">8</field>
+        <field name="discount_percent">35</field>
+        <field name="expiry_datetime" eval="(DateTime.now() + timedelta(hours=20)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">submitted</field>
+    </record>
+
+    <record id="offer_chicken_wrap" model="rescue.offer">
+        <field name="business_id" ref="business_sunrise_cafe"/>
+        <field name="product_id" ref="rescue_cart_shop.product_chicken_wrap"/>
+        <field name="quantity">6</field>
+        <field name="discount_percent">40</field>
+        <field name="expiry_datetime" eval="(DateTime.now() + timedelta(hours=10)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pickup_start">17.0</field>
+        <field name="pickup_end">21.0</field>
+    </record>
+</odoo>

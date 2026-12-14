@@ -1,0 +1,64 @@
+# Own project name so volumes never collide with the Odoo 19 stack (both folders are named "odoo")
+name: odoo20
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${DB_USER:-odoo}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-odoo}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-odoo} -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  odoo:
+    build: .
+    image: odoo-ecom:20.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-odoo}
+      DB_PASSWORD: ${DB_PASSWORD:-odoo}
+      ODOO_DB: ${ODOO_DB:-rescuecart}
+      ODOO_INIT_MODULES: ${ODOO_INIT_MODULES:-rescue_cart_shop,rescue_cart_partners,rescue_cart_logic,rescue_cart_dashboard}
+      ODOO_WITH_DEMO: ${ODOO_WITH_DEMO:-false}
+      ODOO_DEV: ${ODOO_DEV:-xml}                  # developer mode: views and templates are read from custom_addons
+    ports:
+      - "${ODOO_PORT:-8069}:8069"
+      - "${ODOO_GEVENT_PORT:-8072}:8072"
+    volumes:
+      - odoo-data:/var/lib/odoo                   # filestore (attachments, product images) + sessions
+      - ./custom_addons:/opt/odoo/custom_addons   # live-mount your modules over the copy baked into the image
+      - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
+
+  # Database browser, started only with: docker compose --profile tools up -d
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    profiles: ["tools"]
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@rescuecart.local}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - ./docker/pgadmin/servers.json:/pgadmin4/servers.json:ro
+
+volumes:
+  db-data:
+  odoo-data:

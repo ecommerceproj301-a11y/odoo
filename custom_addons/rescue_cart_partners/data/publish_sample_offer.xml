@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="rescue.offer" name="_rescue_cart_publish_sample_offer"/>
+</odoo>

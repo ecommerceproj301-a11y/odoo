@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Prices in Egyptian pounds -->
+    <record id="base.EGP" model="res.currency">
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Fresh Bites, the pilot business, runs the shop and the pickup counter -->
+    <record id="base.main_partner" model="res.partner">
+        <field name="name">Fresh Bites</field>
+        <field name="street">15 Road 9</field>
+        <field name="city">Maadi, Cairo</field>
+        <field name="zip">11728</field>
+        <field name="country_id" ref="base.eg"/>
+        <field name="phone">+20 2 2358 0000</field>
+        <field name="email">hello@rescuecart.eg</field>
+        <field name="website">https://rescuecart.eg</field>
+        <field name="partner_latitude">29.9602</field>
+        <field name="partner_longitude">31.2569</field>
+    </record>
+
+    <record id="base.main_company" model="res.company">
+        <field name="name">Fresh Bites</field>
+        <field name="currency_id" ref="base.EGP"/>
+        <field name="email">hello@rescuecart.eg</field>
+        <field name="phone">+20 2 2358 0000</field>
+    </record>
+
+    <function model="res.company" name="_rescue_cart_queue_egyptian_chart"/>
+    <function model="res.company" name="_rescue_cart_ensure_egp_pricelist"/>
+
+    <record id="resource_calendar_fresh_bites" model="resource.calendar">
+        <field name="name">Fresh Bites - Pickup hours</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="attendance_ids" eval="[
+            Command.clear(),
+            Command.create({'dayofweek': '0', 'hour_from': 8, 'hour_to': 22}),
+            Command.create({'dayofweek': '1', 'hour_from': 8, 'hour_to': 22}),
+            Command.create({'dayofweek': '2', 'hour_from': 8, 'hour_to': 22}),
+            Command.create({'dayofweek': '3', 'hour_from': 8, 'hour_to': 22}),
+            Command.create({'dayofweek': '4', 'hour_from': 8, 'hour_to': 22}),
+            Command.create({'dayofweek': '5', 'hour_from': 10, 'hour_to': 22}),
+            Command.create({'dayofweek': '6', 'hour_from': 10, 'hour_to': 22}),
+        ]"/>
+    </record>
+
+    <record id="stock.warehouse0" model="stock.warehouse">
+        <field name="name">Fresh Bites Maadi</field>
+        <field name="opening_hours" ref="resource_calendar_fresh_bites"/>
+    </record>
+
+    <!-- Show the strikethrough "original price" next to discounted prices -->
+    <record id="base.group_user" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('website_sale.group_product_price_comparison'))]"/>
+    </record>
+</odoo>

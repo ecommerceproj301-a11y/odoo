@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One labelled input with its validation message -->
+    <template id="partner_form_input" name="Partner Form Input">
+        <div t-attf-class="mb-3 #{col_class or 'col-md-6'}">
+            <label t-att-for="field" class="form-label">
+                <t t-out="label"/><span t-if="required" class="text-danger"> *</span>
+            </label>
+            <input t-att-type="input_type or 'text'" t-att-name="field" t-att-id="field"
+                   t-attf-class="form-control #{'is-invalid' if errors.get(field) else ''}"
+                   t-att-value="post.get(field, default_value or '')"
+                   t-att-placeholder="placeholder" t-att-required="required"/>
+            <div t-if="errors.get(field)" class="invalid-feedback" t-out="errors[field]"/>
+        </div>
+    </template>
+
+    <template id="partner_with_us" name="Partner with us">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_rescue_partner_page">
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <h1 class="fw-bold">Partner with RescueCart</h1>
+                                <p class="lead">
+                                    Turn your end-of-day surplus into revenue instead of waste.
+                                    Tell us about your business and our team will review your application.
+                                </p>
+
+                                <div t-if="errors" class="alert alert-danger" role="alert">
+                                    Please correct the highlighted fields.
+                                </div>
+
+                                <form action="/partner-with-us/submit" method="post" class="o_rescue_partner_form" novalidate="novalidate">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                    <fieldset class="mb-4">
+                                        <legend class="h5 fw-bold">Your business</legend>
+                                        <div class="row">
+                                            <t t-call="rescue_cart_partners.partner_form_input"
+                                               field="'name'" label.translate="Business name" required="True"/>
+                                            <div class="mb-3 col-md-6">
+                                                <label for="business_type" class="form-label">Business type <span class="text-danger">*</span></label>
+                                                <select name="business_type" id="business_type" required="required"
+                                                        t-attf-class="form-select #{'is-invalid' if errors.get('business_type') else ''}">
+                                                    <t t-foreach="business_types" t-as="business_type">
+                                                        <option t-att-value="business_type[0]"
+                                                                t-att-selected="post.get('business_type') == business_type[0]"
+                                                                t-out="business_type[1]"/>
+                                                    </t>
+                                                </select>
+                                                <div t-if="errors.get('business_type')" class="invalid-feedback" t-out="errors['business_type']"/>
+                                            </div>
+                                            <div class="mb-3 col-12">
+                                                <label for="description" class="form-label">What surplus do you usually have?</label>
+                                                <textarea name="description" id="description" rows="3" class="form-control"
+                                                          placeholder="e.g. 20-30 pastries and 10 sandwiches at closing time"
+                                                          t-out="post.get('description', '')"/>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                    <fieldset class="mb-4">
+                                        <legend class="h5 fw-bold">Contact</legend>
+                                        <div class="row">
+                                            <t t-call="rescue_cart_partners.partner_form_input"
+                                               field="'contact_name'" label.translate="Contact person" required="True"/>
+                                            <t t-call="rescue_cart_partners.partner_form_input"
+                                               field="'phone'" label.translate="Phone" input_type="'tel'" required="True"/>
+                                            <t t-call="rescue_cart_partners.partner_form_input"
+                                               field="'email'" label.translate="Email" input_type="'email'" required="True"/>
+                                            <t t-call="rescue_cart_partners.partner_form_input"
+                                               field="'city'" label.translate="City" default_value="'Cairo'"/>
+                                            <t t-call="rescue_cart_partners.partner_form_input"
+                                               field="'street'" label.translate="Address" col_class="'col-12'"/>
+                                        </div>
+                                    </fieldset>
+
+                                    <fieldset class="mb-4">
+                                        <legend class="h5 fw-bold">Opening hours &amp; services</legend>
+                                        <div class="row">
+                                            <t t-call="rescue_cart_partners.partner_form_input"
+                                               field="'opening_hour'" label.translate="Opens at" input_type="'time'"
+                                               default_value="'08:00'" required="True"/>
+                                            <t t-call="rescue_cart_partners.partner_form_input"
+                                               field="'closing_hour'" label.translate="Closes at" input_type="'time'"
+                                               default_value="'22:00'" required="True"/>
+                                            <div class="col-12">
+                                                <div class="form-check form-check-inline">
+                                                    <input type="checkbox" class="form-check-input" name="offers_pickup" id="offers_pickup"
+                                                           t-att-checked="not post or post.get('offers_pickup')"/>
+                                                    <label class="form-check-label" for="offers_pickup">Customers can collect in store</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input type="checkbox" class="form-check-input" name="offers_delivery" id="offers_delivery"
+                                                           t-att-checked="post.get('offers_delivery')"/>
+                                                    <label class="form-check-label" for="offers_delivery">We can deliver</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                    <button type="submit" class="btn btn-primary btn-lg">Send application</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section t-if="partners" class="o_rescue_partners py-5">
+                    <div class="container">
+                        <h2 class="h4 fw-bold text-center mb-4">Already rescuing food with us</h2>
+                        <div class="d-flex flex-wrap justify-content-center gap-4">
+                            <t t-foreach="partners" t-as="partner">
+                                <div class="o_rescue_partner_card text-center">
+                                    <img t-if="partner.logo" t-att-src="image_data_uri(partner.logo)" t-att-alt="partner.name"
+                                         class="rounded-circle mb-2" width="80" height="80"/>
+                                    <div class="fw-bold" t-out="partner.name"/>
+                                    <div class="text-muted small" t-field="partner.business_type"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+                <div class="oe_structure"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="partner_with_us_thanks" name="Partner application received">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_rescue_partner_page">
+                <section class="py-5">
+                    <div class="container text-center">
+                        <i class="fa fa-check-circle fa-4x text-success mb-3" role="img" aria-label="Success"/>
+                        <h1 class="fw-bold">Thank you, <t t-out="business.contact_name"/>!</h1>
+                        <p class="lead">
+                            We received the application for <strong t-out="business.name"/>.
+                            Our team will review it and contact you at <t t-out="business.email"/>.
+                        </p>
+                        <a href="/shop" class="btn btn-primary">Browse today's deals</a>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

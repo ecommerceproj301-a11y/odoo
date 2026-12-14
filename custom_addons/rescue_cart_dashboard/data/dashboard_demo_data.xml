@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- A couple of paid orders so the top-sellers list is not empty on a fresh database,
+         and one cart left behind so the recovery button has something to send. -->
+    <record id="partner_dashboard_buyer" model="res.partner">
+        <field name="name">Mariam Adel</field>
+        <field name="email">mariam.adel@example.com</field>
+        <field name="city">Cairo</field>
+        <field name="country_id" ref="base.eg"/>
+    </record>
+    <record id="partner_dashboard_abandoned" model="res.partner">
+        <field name="name">Nour Hassan</field>
+        <field name="email">nour.hassan@example.com</field>
+        <field name="city">Cairo</field>
+        <field name="country_id" ref="base.eg"/>
+    </record>
+
+    <record id="order_dashboard_sale" model="sale.order">
+        <field name="partner_id" ref="partner_dashboard_buyer"/>
+        <field name="website_id" ref="base.default_website"/>
+        <field name="order_line" eval="[
+            Command.create({'product_id': ref('rescue_cart_shop.product_croissant_box'), 'product_uom_qty': 3}),
+            Command.create({'product_id': ref('rescue_cart_shop.product_coffee'), 'product_uom_qty': 3}),
+        ]"/>
+    </record>
+    <function model="sale.order" name="action_confirm">
+        <value eval="[ref('order_dashboard_sale')]"/>
+    </function>
+
+    <record id="order_dashboard_sale_2" model="sale.order">
+        <field name="partner_id" ref="partner_dashboard_buyer"/>
+        <field name="website_id" ref="base.default_website"/>
+        <field name="order_line" eval="[
+            Command.create({'product_id': ref('rescue_cart_shop.product_croissant_box'), 'product_uom_qty': 2}),
+            Command.create({'product_id': ref('rescue_cart_shop.product_chocolate_muffin'), 'product_uom_qty': 4}),
+        ]"/>
+    </record>
+    <function model="sale.order" name="action_confirm">
+        <value eval="[ref('order_dashboard_sale_2')]"/>
+    </function>
+
+    <record id="order_dashboard_abandoned" model="sale.order">
+        <field name="partner_id" ref="partner_dashboard_abandoned"/>
+        <field name="website_id" ref="base.default_website"/>
+        <field name="order_line" eval="[
+            Command.create({'product_id': ref('rescue_cart_shop.product_donut_box'), 'product_uom_qty': 1}),
+        ]"/>
+    </record>
+    <function model="sale.order" name="write">
+        <value eval="[ref('order_dashboard_abandoned')]"/>
+        <value eval="{'date_order': DateTime.now() - timedelta(hours=3)}"/>
+    </function>
+</odoo>

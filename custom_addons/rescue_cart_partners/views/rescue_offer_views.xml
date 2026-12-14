@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rescue_offer_view_list" model="ir.ui.view">
+        <field name="name">rescue.offer.list</field>
+        <field name="model">rescue.offer</field>
+        <field name="arch" type="xml">
+            <list string="Surplus Offers"
+                  decoration-muted="state in ('expired', 'cancelled')"
+                  decoration-success="state == 'published'">
+                <field name="name"/>
+                <field name="business_id"/>
+                <field name="product_id"/>
+                <field name="product_categ_id" optional="hide"/>
+                <field name="quantity"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="original_price" optional="show"/>
+                <field name="discount_percent"/>
+                <field name="discounted_price"/>
+                <field name="savings_amount" sum="Total savings" optional="show"/>
+                <field name="expiry_datetime"/>
+                <field name="state" widget="badge"
+                       decoration-info="state in ('submitted', 'approved')"
+                       decoration-success="state == 'published'"
+                       decoration-warning="state == 'sold_out'"
+                       decoration-danger="state == 'expired'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rescue_offer_view_form" model="ir.ui.view">
+        <field name="name">rescue.offer.form</field>
+        <field name="model">rescue.offer</field>
+        <field name="arch" type="xml">
+            <form string="Surplus Offer">
+                <header>
+                    <button name="action_submit" type="object" string="Submit for Approval" class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" class="oe_highlight"
+                            invisible="state != 'submitted'" groups="website.group_website_designer"/>
+                    <button name="action_publish" type="object" string="Publish on Shop" class="oe_highlight"
+                            invisible="state != 'approved'" groups="website.group_website_designer"/>
+                    <button name="action_mark_sold_out" type="object" string="Sold Out"
+                            invisible="state != 'published'"/>
+                    <button name="action_expire" type="object" string="Expire"
+                            invisible="state != 'published'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('sold_out', 'expired', 'cancelled')"
+                            confirm="Cancel this offer? A published offer goes back to its regular price."/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            invisible="state not in ('expired', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,published,sold_out"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Expired" bg_color="text-bg-danger" invisible="state != 'expired'"/>
+                    <widget name="web_ribbon" title="Sold Out" bg_color="text-bg-warning" invisible="state != 'sold_out'"/>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-secondary" invisible="state != 'cancelled'"/>
+                    <field name="image_128" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Product &amp; Business">
+                            <field name="business_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="business_type"/>
+                            <field name="product_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="product_categ_id"/>
+                            <field name="quantity" readonly="state not in ('draft', 'submitted')"/>
+                        </group>
+                        <group string="Pricing">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="original_price" readonly="state not in ('draft', 'submitted')"/>
+                            <field name="discount_percent" readonly="state not in ('draft', 'submitted')"/>
+                            <field name="discounted_price"/>
+                        </group>
+                        <group string="Timing &amp; Pickup">
+                            <field name="expiry_datetime" readonly="state not in ('draft', 'submitted', 'approved')"/>
+                            <label for="pickup_start" string="Pickup Window"/>
+                            <div class="o_row">
+                                <field name="pickup_start" widget="float_time"
+                                       readonly="state not in ('draft', 'submitted', 'approved')"/>
+                                <span>to</span>
+                                <field name="pickup_end" widget="float_time"
+                                       readonly="state not in ('draft', 'submitted', 'approved')"/>
+                            </div>
+                            <field name="published_date" invisible="not published_date"/>
+                        </group>
+                        <group string="Impact">
+                            <field name="savings_amount"/>
+                            <field name="sold_quantity" invisible="not published_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Allergens, storage advice, pickup instructions..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="rescue_offer_view_kanban" model="ir.ui.view">
+        <field name="name">rescue.offer.kanban</field>
+        <field name="model">rescue.offer</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="false" group_create="false" records_draggable="false">
+                <field name="color"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="me-2">
+                            <field name="image_128" widget="image" alt="Product"/>
+                        </aside>
+                        <main>
+                            <field name="product_id" class="fw-bold"/>
+                            <field name="business_id" class="text-muted"/>
+                            <div>
+                                <field name="quantity"/> x <field name="discounted_price" class="fw-bold"/>
+                                <span class="badge text-bg-warning ms-1">-<field name="discount_percent"/>%</span>
+                            </div>
+                            <footer class="pt-1">
+                                <span class="text-muted small">
+                                    <i class="fa fa-clock-o me-1" title="Best before"/><field name="expiry_datetime"/>
+                                </span>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="rescue_offer_view_graph" model="ir.ui.view">
+        <field name="name">rescue.offer.graph</field>
+        <field name="model">rescue.offer</field>
+        <field name="arch" type="xml">
+            <graph string="Customer Savings" type="bar">
+                <field name="business_id"/>
+                <field name="savings_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="rescue_offer_view_search" model="ir.ui.view">
+        <field name="name">rescue.offer.search</field>
+        <field name="model">rescue.offer</field>
+        <field name="arch" type="xml">
+            <search string="Surplus Offers">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="business_id"/>
+                <filter string="To Approve" name="filter_to_approve" domain="[('state', '=', 'submitted')]"/>
+                <filter string="Published" name="filter_published" domain="[('state', '=', 'published')]"/>
+                <filter string="Expired" name="filter_expired" domain="[('state', '=', 'expired')]"/>
+                <separator/>
+                <filter string="Expiring Today" name="filter_expiring_today"
+                        domain="[('state', 'in', ('approved', 'published')),
+                                 ('expiry_datetime', '&lt;', (context_today() + relativedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="High Discount (40%+)" name="filter_high_discount"
+                        domain="[('discount_percent', '&gt;=', 40)]"/>
+                <separator/>
+                <filter string="Best Before" name="filter_expiry_date" date="expiry_datetime"/>
+                <group>
+                    <filter string="Business" name="group_business" context="{'group_by': 'business_id'}"/>
+                    <filter string="Business Type" name="group_business_type" context="{'group_by': 'business_type'}"/>
+                    <filter string="Product Category" name="group_product_category" context="{'group_by': 'product_categ_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Best Before Day" name="group_expiry_day" context="{'group_by': 'expiry_datetime:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="rescue_offer_action" model="ir.actions.act_window">
+        <field name="name">Surplus Offers</field>
+        <field name="res_model">rescue.offer</field>
+        <field name="view_mode">kanban,list,form,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the first surplus offer</p>
+            <p>An approved partner business offers a quantity of a product at a discount until its Best Before date.</p>
+        </field>
+    </record>
+</odoo>

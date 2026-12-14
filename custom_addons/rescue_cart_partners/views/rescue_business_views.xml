@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rescue_business_view_list" model="ir.ui.view">
+        <field name="name">rescue.business.list</field>
+        <field name="model">rescue.business</field>
+        <field name="arch" type="xml">
+            <list string="Partner Businesses"
+                  decoration-muted="state == 'rejected'"
+                  decoration-info="state == 'pending'">
+                <field name="name"/>
+                <field name="business_type"/>
+                <field name="city"/>
+                <field name="phone" optional="show"/>
+                <field name="email" optional="hide"/>
+                <field name="live_offer_count"/>
+                <field name="application_date" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'approved'"
+                       decoration-warning="state == 'pending'"
+                       decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rescue_business_view_form" model="ir.ui.view">
+        <field name="name">rescue.business.form</field>
+        <field name="model">rescue.business</field>
+        <field name="arch" type="xml">
+            <form string="Partner Business">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="oe_highlight"
+                            invisible="state != 'pending'" groups="website.group_website_designer"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state != 'pending'" groups="website.group_website_designer"/>
+                    <button name="action_reset_to_pending" type="object" string="Review Again"
+                            invisible="state == 'pending'" groups="website.group_website_designer"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_offers" type="object" class="oe_stat_button" icon="fa-shopping-basket">
+                            <field name="offer_count" widget="statinfo" string="Offers"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Rejected" bg_color="text-bg-danger" invisible="state != 'rejected'"/>
+                    <field name="logo" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Fresh Bites"/></h1>
+                    </div>
+                    <group>
+                        <group string="Business Information">
+                            <field name="business_type"/>
+                            <field name="description" placeholder="What surplus does this business usually have?"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Contact">
+                            <field name="contact_name"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="street"/>
+                            <field name="city"/>
+                        </group>
+                        <group string="Opening Hours &amp; Services">
+                            <field name="opening_hour" widget="float_time"/>
+                            <field name="closing_hour" widget="float_time"/>
+                            <field name="offers_pickup"/>
+                            <field name="offers_delivery"/>
+                        </group>
+                        <group string="Review">
+                            <field name="application_date"/>
+                            <field name="approval_date" invisible="state != 'approved'"/>
+                            <field name="partner_id" invisible="not partner_id"/>
+                            <field name="rejection_reason" invisible="state == 'approved'"
+                                   required="state == 'rejected'"
+                                   placeholder="Required to reject the application"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Surplus Offers" name="offers">
+                            <group>
+                                <group>
+                                    <field name="live_offer_count"/>
+                                </group>
+                                <group>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="total_savings"/>
+                                </group>
+                            </group>
+                            <field name="offer_ids" readonly="1">
+                                <list decoration-muted="state in ('expired', 'cancelled')">
+                                    <field name="name"/>
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="discounted_price"/>
+                                    <field name="expiry_datetime"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="rescue_business_view_kanban" model="ir.ui.view">
+        <field name="name">rescue.business.kanban</field>
+        <field name="model">rescue.business</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="false">
+                <field name="color"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="me-2">
+                            <field name="logo" widget="image" options="{'img_class': 'object-fit-cover'}" alt="Logo"/>
+                        </aside>
+                        <main>
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="business_type"/>
+                            <field name="city" class="text-muted"/>
+                            <div class="mt-1">
+                                <span class="badge text-bg-light"><field name="live_offer_count"/> live offers</span>
+                            </div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="rescue_business_view_search" model="ir.ui.view">
+        <field name="name">rescue.business.search</field>
+        <field name="model">rescue.business</field>
+        <field name="arch" type="xml">
+            <search string="Partner Businesses">
+                <field name="name"/>
+                <field name="city"/>
+                <field name="contact_name"/>
+                <filter string="Pending Approval" name="filter_pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Approved" name="filter_approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Rejected" name="filter_rejected" domain="[('state', '=', 'rejected')]"/>
+                <separator/>
+                <filter string="Bakeries &amp; Cafés" name="filter_bakery_cafe"
+                        domain="[('business_type', 'in', ('bakery', 'cafe'))]"/>
+                <filter string="Offers Delivery" name="filter_delivery" domain="[('offers_delivery', '=', True)]"/>
+                <separator/>
+                <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Business Type" name="group_business_type" context="{'group_by': 'business_type'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="City" name="group_city" context="{'group_by': 'city'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="rescue_business_action" model="ir.actions.act_window">
+        <field name="name">Partner Businesses</field>
+        <field name="res_model">rescue.business</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register the first partner business</p>
+            <p>Businesses can also apply from the "Partner with us" page of the website.</p>
+        </field>
+    </record>
+</odoo>

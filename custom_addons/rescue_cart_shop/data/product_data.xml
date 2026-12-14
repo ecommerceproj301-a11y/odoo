@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        list_price         = today's rescue price
+        compare_list_price = regular price, shown struck through on the shop
+    -->
+
+    <!-- Drinks: regular-price items suggested next to surplus food (cross-selling) -->
+    <record id="product_coffee" model="product.product">
+        <field name="name">Freshly Brewed Coffee</field>
+        <field name="categ_id" ref="product_category_drinks"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">45.0</field>
+        <field name="standard_price">15.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('public_category_drinks')])]"/>
+        <field name="description_sale">Medium roast coffee, 12 oz cup.</field>
+        <field name="description_ecommerce" type="html"><p>A medium roast brewed every morning at Fresh Bites. The perfect partner for a rescued croissant.</p></field>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">100</field>
+    </record>
+
+    <record id="product_orange_juice" model="product.product">
+        <field name="name">Orange Juice</field>
+        <field name="categ_id" ref="product_category_drinks"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">40.0</field>
+        <field name="standard_price">14.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('public_category_drinks')])]"/>
+        <field name="description_sale">Freshly squeezed orange juice, 330 ml.</field>
+        <field name="description_ecommerce" type="html"><p>Squeezed from Egyptian oranges, no added sugar.</p></field>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">110</field>
+    </record>
+
+    <record id="product_fresh_juice" model="product.product">
+        <field name="name">Fresh Mixed Fruit Juice</field>
+        <field name="categ_id" ref="product_category_drinks"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">50.0</field>
+        <field name="standard_price">18.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('public_category_drinks')])]"/>
+        <field name="description_sale">Mango, strawberry and banana, 330 ml.</field>
+        <field name="description_ecommerce" type="html"><p>A seasonal blend of mango, strawberry and banana.</p></field>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">120</field>
+    </record>
+
+    <!-- Croissants & Bakery -->
+    <record id="product_croissant_box" model="product.product">
+        <field name="name">Croissant Box</field>
+        <field name="categ_id" ref="product_category_surplus_food"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">90.0</field>
+        <field name="compare_list_price">150.0</field>
+        <field name="standard_price">45.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('public_category_bakery'), ref('public_category_last_chance')])]"/>
+        <field name="description_sale">6 butter croissants baked this morning.</field>
+        <field name="description_ecommerce" type="html"><p>Six flaky butter croissants from this morning's batch. Still perfect today, rescued at 40% off.</p></field>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">5</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">10</field>
+        <field name="accessory_product_ids" eval="[Command.set([ref('product_coffee')])]"/>
+    </record>
+
+    <record id="product_cinnamon_rolls_box" model="product.product">
+        <field name="name">Cinnamon Rolls Box</field>
+        <field name="categ_id" ref="product_category_surplus_food"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">85.0</field>
+        <field name="compare_list_price">130.0</field>
+        <field name="standard_price">40.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('public_category_bakery'), ref('public_category_last_chance')])]"/>
+        <field name="description_sale">4 glazed cinnamon rolls.</field>
+        <field name="description_ecommerce" type="html"><p>Four soft cinnamon rolls with vanilla glaze.</p></field>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">5</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">20</field>
+        <field name="accessory_product_ids" eval="[Command.set([ref('product_coffee')])]"/>
+    </record>
+
+    <record id="product_sourdough_loaf" model="product.product">
+        <field name="name">Sourdough Loaf</field>
+        <field name="categ_id" ref="product_category_surplus_food"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">55.0</field>
+        <field name="compare_list_price">80.0</field>
+        <field name="standard_price">25.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('public_category_bakery')])]"/>
+        <field name="description_sale">Country sourdough, 750 g.</field>
+        <field name="description_ecommerce" type="html"><p>A naturally leavened country loaf. Keeps well for two more days.</p></field>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">5</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">30</field>
+    </record>
+
+    <!-- Muffins & Donuts -->
+    <record id="product_chocolate_muffin" model="product.product">
+        <field name="name">Chocolate Muffin</field>
+        <field name="categ_id" ref="product_category_surplus_food"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">40.0</field>
+        <field name="compare_list_price">60.0</field>
+        <field name="standard_price">18.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('public_category_muffins_donuts'), ref('public_category_last_chance')])]"/>
+        <field name="description_sale">Double chocolate muffin.</field>
+        <field name="description_ecommerce" type="html"><p>A rich double chocolate muffin with a molten centre.</p></field>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">5</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">40</field>
+        <field name="accessory_product_ids" eval="[Command.set([ref('product_orange_juice')])]"/>
+    </record>
+
+    <record id="product_donut_box" model="product.product">
+        <field name="name">Donut Box</field>
+        <field name="categ_id" ref="product_category_surplus_food"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">80.0</field>
+        <field name="compare_list_price">120.0</field>
+        <field name="standard_price">38.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('public_category_muffins_donuts'), ref('public_category_last_chance')])]"/>
+        <field name="description_sale">6 assorted glazed donuts.</field>
+        <field name="description_ecommerce" type="html"><p>Six assorted donuts: classic glaze, chocolate, strawberry and caramel.</p></field>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">5</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">50</field>
+        <field name="accessory_product_ids" eval="[Command.set([ref('product_coffee')])]"/>
+    </record>
+
+    <!-- Cookies & Cakes -->
+    <record id="product_cookies_box" model="product.product">
+        <field name="name">Cookies Box</field>
+        <field name="categ_id" ref="product_category_surplus_food"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">70.0</field>
+        <field name="compare_list_price">100.0</field>
+        <field name="standard_price">30.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('public_category_cookies_cakes'), ref('public_category_last_chance')])]"/>
+        <field name="description_sale">12 chocolate chip and oat cookies.</field>
+        <field name="description_ecommerce" type="html"><p>A dozen chewy cookies: chocolate chip and oat &amp; raisin.</p></field>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">5</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">60</field>
+        <field name="accessory_product_ids" eval="[Command.set([ref('product_coffee')])]"/>
+    </record>
+
+    <record id="product_chocolate_cake_slice" model="product.product">
+        <field name="name">Chocolate Cake Slice</field>
+        <field name="categ_id" ref="product_category_surplus_food"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">50.0</field>
+        <field name="compare_list_price">75.0</field>
+        <field name="standard_price">22.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('public_category_cookies_cakes')])]"/>
+        <field name="description_sale">A generous slice of chocolate fudge cake.</field>
+        <field name="description_ecommerce" type="html"><p>Three layers of chocolate sponge with fudge frosting.</p></field>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">5</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">70</field>
+        <field name="accessory_product_ids" eval="[Command.set([ref('product_coffee')])]"/>
+    </record>
+
+    <!-- Sandwiches & Meals -->
+    <record id="product_cheese_sandwich" model="product.product">
+        <field name="name">Cheese Sandwich</field>
+        <field name="categ_id" ref="product_category_surplus_food"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">45.0</field>
+        <field name="compare_list_price">70.0</field>
+        <field name="standard_price">20.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('public_category_sandwiches'), ref('public_category_last_chance')])]"/>
+        <field name="description_sale">Cheddar, tomato and rocket on a fresh baguette.</field>
+        <field name="description_ecommerce" type="html"><p>Aged cheddar, tomato and rocket on a baguette made this morning.</p></field>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">5</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">80</field>
+        <field name="accessory_product_ids" eval="[Command.set([ref('product_fresh_juice')])]"/>
+    </record>
+
+    <record id="product_chicken_wrap" model="product.product">
+        <field name="name">Grilled Chicken Wrap</field>
+        <field name="categ_id" ref="product_category_surplus_food"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">60.0</field>
+        <field name="compare_list_price">95.0</field>
+        <field name="standard_price">30.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('public_category_sandwiches')])]"/>
+        <field name="description_sale">Grilled chicken, garlic sauce and pickles.</field>
+        <field name="description_ecommerce" type="html"><p>Grilled chicken with garlic sauce, pickles and fries in a toasted wrap.</p></field>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
+        <field name="available_threshold">5</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">90</field>
+        <field name="accessory_product_ids" eval="[Command.set([ref('product_fresh_juice')])]"/>
+    </record>
+
+    <!-- "You may also like": alternatives shown on the product page -->
+    <record id="product_croissant_box" model="product.product">
+        <field name="alternative_product_ids" model="product.product"
+               eval="[Command.set(obj(ref('product_cinnamon_rolls_box')).product_tmpl_id.ids)]"/>
+    </record>
+    <record id="product_cinnamon_rolls_box" model="product.product">
+        <field name="alternative_product_ids" model="product.product"
+               eval="[Command.set(obj(ref('product_croissant_box')).product_tmpl_id.ids)]"/>
+    </record>
+    <record id="product_chocolate_muffin" model="product.product">
+        <field name="alternative_product_ids" model="product.product"
+               eval="[Command.set(obj(ref('product_donut_box')).product_tmpl_id.ids)]"/>
+    </record>
+    <record id="product_donut_box" model="product.product">
+        <field name="alternative_product_ids" model="product.product"
+               eval="[Command.set(obj(ref('product_chocolate_muffin')).product_tmpl_id.ids)]"/>
+    </record>
+    <record id="product_cookies_box" model="product.product">
+        <field name="alternative_product_ids" model="product.product"
+               eval="[Command.set(obj(ref('product_chocolate_cake_slice')).product_tmpl_id.ids)]"/>
+    </record>
+    <record id="product_cheese_sandwich" model="product.product">
+        <field name="alternative_product_ids" model="product.product"
+               eval="[Command.set(obj(ref('product_chicken_wrap')).product_tmpl_id.ids)]"/>
+    </record>
+</odoo>
